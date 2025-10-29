@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Boutique — Merch & Packs (inspirés)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --card:#0f1724; --accent:#6ee7b7; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
+    --gold: #ffd166;
+  }
+  *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; color: #e6eef8}
+  body{margin:0;background:linear-gradient(180deg,#071023 0%, #07162b 100%);min-height:100vh}
+  header{display:flex;align-items:center;gap:20px;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03)}
+  .brand{font-weight:700;font-size:20px;letter-spacing:0.4px}
+  nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+  nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer}
+  nav button.active{color:var(--accent);border-color:rgba(110,231,183,0.12);background:rgba(110,231,183,0.03)}
+  .container{max-width:1150px;margin:28px auto;padding:0 18px}
+  /* hero */
+  .hero{display:flex;gap:20px;align-items:center;justify-content:space-between}
+  .hero .left{max-width:720px}
+  .hero h1{margin:0;font-size:32px}
+  .hero p{color:var(--muted);margin-top:8px}
+  .searchbar{margin-top:16px;display:flex;gap:10px}
+  .searchbar input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  .searchbar select{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  .btn{background:var(--accent);color:#031018;border:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+
+  /* grid products */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:14px;border-radius:12px}
+  .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .card h3{margin:10px 0 6px;font-size:18px}
+  .card .price{font-weight:700;color:var(--gold)}
+  .card .meta{color:var(--muted);font-size:13px;margin-top:6px}
+  .card .actions{display:flex;gap:8px;margin-top:10px}
+
+  /* modal */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);padding:20px;z-index:60}
+  .modal .box{background:var(--card);max-width:920px;width:100%;padding:18px;border-radius:12px;display:flex;gap:16px}
+  .modal img{width:45%;height:360px;object-fit:cover;border-radius:8px}
+  .modal .info{flex:1}
+  .close{position:absolute;right:22px;top:18px;background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+
+  /* tabs / reviews */
+  .tabs{display:flex;gap:10px;margin-top:20px}
+  .tab{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);color:var(--muted);cursor:pointer}
+  .tab.active{background:rgba(255,255,255,0.02);color:var(--accent);border-color:rgba(110,231,183,0.08)}
+
+  .reviews{margin-top:14px}
+  .review{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;margin-bottom:10px}
+  .review .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+
+  footer{margin-top:36px;padding:18px;color:var(--muted);text-align:center;font-size:13px}
+
+  /* responsive */
+  @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)} .modal img{display:none}}
+  @media (max-width:640px){header{flex-direction:column;align-items:flex-start} .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">MerchMarket • Collections inspirées</div>
+  <nav>
+    <button class="navbtn active" data-target="home">Accueil</button>
+    <button class="navbtn" data-target="shop">Boutique</button>
+    <button class="navbtn" data-target="about">À propos</button>
+    <button class="navbtn" data-target="reviews">Avis</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="left">
+        <h1>Marketplace de merch & packs — Collection limitée</h1>
+        <p>Des produits fictifs et des packs inspirés par des personnages et créateurs. Site de démo prêt à déployer.</p>
+
+        <div class="searchbar" style="margin-top:12px">
+          <input id="search" placeholder="Rechercher un produit, ex: Naymax, Grommy..." />
+          <select id="filterPrice">
+            <option value="all">Tous les prix</option>
+            <option value="50-59">50€ - 59€</option>
+            <option value="60-69">60€ - 69€</option>
+            <option value="70-79">70€ - 79€</option>
+            <option value="80-99">80€ - 99€</option>
+          </select>
+          <button class="btn" onclick="showPage('shop')">Voir la boutique</button>
+        </div>
+      </div>
+      <div class="right" style="max-width:360px">
+        <div class="card" style="padding:16px">
+          <h3>Offre du jour</h3>
+          <p style="color:var(--muted)">Pack créateur « Naymax AMV » — Edition Limitée</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="price" style="font-weight:800;color:var(--gold)">69€</div>
+            <button class="btn" onclick="openProduct('Naymax AMV')">Acheter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="page" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>La Boutique</h2>
+      <div style="color:var(--muted)">Produits affichés : <span id="count">0</span></div>
+    </div>
+
+    <div class="tabs" style="margin-top:12px">
+      <div class="tab active" data-cat="all">Tous</div>
+      <div class="tab" data-cat="merch">Merch</div>
+      <div class="tab" data-cat="packs">Packs</div>
+      <div class="tab" data-cat="collectibles">Collectibles</div>
+    </div>
+
+    <div class="grid" id="productsGrid" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page" style="display:none">
+    <h2>À propos</h2>
+    <p style="color:var(--muted)">Ce site est une démo : il vend des produits fictifs (merch, peluches, packs créatifs) inspirés par des personnages et créateurs. Les descriptions sont à but démonstratif et non destinées à représenter des personnes réelles à vendre.</p>
+    <div style="margin-top:12px" class="card">
+      <h3>Déploiement</h3>
+      <p style="color:var(--muted)">Prêt à déployer sur GitHub Pages. Remplacez les images dans le dossier <code>images/</code> et poussez le fichier <code>index.html</code>.</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="page" style="display:none">
+    <h2>Avis clients (exemples)</h2>
+    <div class="reviews" id="reviewsList">
+      <!-- reviews injected by JS -->
+    </div>
+  </section>
+
+  <footer>
+    © 2025 MerchMarket — Démo. Produits fictifs. Pour personnaliser le site, remplacez textes et images.
+  </footer>
+</main>
+
+<!-- product modal -->
+<div id="modal" class="modal" onclick="closeModal(event)">
+  <div class="box" role="dialog" onclick="event.stopPropagation()">
+    <img id="modalImg" src="" alt="product">
+    <div class="info">
+      <h2 id="modalTitle">Titre</h2>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+        <div class="price" id="modalPrice">69€</div>
+        <div style="color:var(--muted);font-size:13px" id="modalCat">Pack • Merch</div>
+      </div>
+      <p id="modalDesc" style="color:var(--muted);margin-top:12px">Description</p>
+
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn" onclick="fakeBuy()">Acheter maintenant</button>
+        <button onclick="addToCart()" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted)">Ajouter au panier</button>
+      </div>
+
+      <div style="margin-top:16px">
+        <h4 style="margin:0">Avis sur ce produit</h4>
+        <div id="modalReviews" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <button class="close" onclick="closeModal()">
